@@ -1,41 +1,34 @@
-name: "Copilot Setup Steps"
-
-# Automatically run the setup steps when they are changed to allow for easy validation, and
-# allow manual testing through the repository's "Actions" tab
-on:
-  workflow_dispatch:
+name: Copilot Setup Steps
+'on':
+  workflow_dispatch: null
   push:
-    paths:
-      - .github/workflows/copilot-setup-steps.yml
+    branches:
+    - tmp-ci-run
   pull_request:
     paths:
-      - .github/workflows/copilot-setup-steps.yml
-
+    - .github/workflows/copilot-setup-steps.yml
 defaults:
   run:
     shell: pwsh
-
 jobs:
-  # The job MUST be called `copilot-setup-steps` or it will not be picked up by Copilot.
   copilot-setup-steps:
     runs-on: windows-latest
-
     permissions:
       contents: read
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
+    - name: Checkout code
+      uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6.1.0
+      with:
+        dotnet-version: '8.x
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v6.1.0
-        with:
-          dotnet-version: |
-            8.x
-            9.x
-            10.x
+          9.x
 
-      - name: Restore dependencies
-        run: dotnet restore MaterialDesignToolkit.Full.slnx
+          10.x
+
+          '
+    - name: Restore dependencies
+      run: dotnet restore MaterialDesignToolkit.Full.slnx
