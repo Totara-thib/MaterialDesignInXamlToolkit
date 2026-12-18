@@ -2,9 +2,9 @@ name: Plumber
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, tmp-ci-run-pr2 ]
   pull_request:
-    branches: [ master ]
+    branches: [ master, tmp-ci-run-pr2 ]
 
 permissions:
   contents: read
